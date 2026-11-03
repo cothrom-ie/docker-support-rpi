@@ -13,9 +13,9 @@
           groups:
             - title: Server
               links:
-                - title: Twenty CRM
-                  url: https://crm.cothrom.ie
-                  icon: sh:twenty-crm
+                - title: Hubspot
+                  url: https://www.hubspot.com
+                  icon: sh:hubspot
                 - title: Dockhand
                   url: https://bard0-dock.cothrom.ie
                   icon: sh:dockhand
@@ -50,6 +50,11 @@
                 - title: Amazon Prime Video
                   url: https://www.amazon.com/gp/video/storefront
                   icon: sh:amazon-prime-video
+            - title: Forms
+              links:
+                - title: Covering Letter Generator
+                  url: https://n8n.cothrom.ie/form/6a3c2679-a9a9-4049-bf0e-577163602330
+
             - title: Services
               links:
                 - title: Cloudflare
@@ -502,14 +507,3 @@
                 "/dev/sda":
                   name: USB
 
-
-        - type: releases
-          cache: 1d
-          # Without authentication the Github API allows for up to 60 requests per hour. You can create a
-          # read-only token from your Github account settings and use it here to increase the limit.
-          # token: ...
-          repositories:
-            - glanceapp/glance
-            - go-gitea/gitea
-            - immich-app/immich
-            - syncthing/syncthing
