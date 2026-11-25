@@ -35,6 +35,7 @@ services:
       sandbox-certs:
         condition: service_completed_successfully
     env_file: ../.env
+    restart: unless-stopped
     networks:
       - backend
     environment:
@@ -65,6 +66,7 @@ services:
       sandbox-api:
         condition: service_healthy
     env_file: ../.env
+    restart: unless-stopped
     environment:
       DOMAIN_NAME: ${DOMAIN}
       SUBDOMAIN: n8n
@@ -91,6 +93,7 @@ services:
   n8n:
     image: docker.io/n8nio/n8n:${N8N_VERSION}
     container_name: n8n
+    restart: unless-stopped
     depends_on:
       sandbox-api:
         condition: service_healthy
@@ -113,6 +116,7 @@ services:
 
   runners:
     image: ghcr.io/n8n-io/runners:${N8N_VERSION}
+    restart: unless-stopped
     depends_on:
       - n8n
     networks:
@@ -126,6 +130,7 @@ services:
 
   searxng:
     image: ghcr.io/searxng/searxng:latest
+    restart: unless-stopped
     networks:
       - backend
     environment:

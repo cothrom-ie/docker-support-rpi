@@ -1,0 +1,15 @@
+services:
+  deadboard:
+    networks:
+      - frontend
+      - ingress
+    container_name: deadboard
+    restart: unless-stopped
+    build:
+      context: ../config/deadboard
+      dockerfile: dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      - NODE_ENV=development
+    command: npm run dev -- --host 0.0.0.0

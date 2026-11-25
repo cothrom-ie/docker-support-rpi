@@ -1,0 +1,35 @@
+{
+	"cSpell.words": [
+    "baserow",
+    "dockercompose",
+    "healthcheck",
+    "isready",
+    "subrequests",
+    "trixie"
+  ],
+	"files.associations": {
+		"**/docker/*.yml": "dockercompose",
+		"**/docker/*.yaml": "dockercompose",
+		"Dockerfile": "dockerfile",
+		"Dockerfile.*": "dockerfile",
+		"*.Dockerfile": "dockerfile"
+	},
+	"yaml.schemas": {
+		"https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json": [
+			"**/docker/*.yml",
+			"**/docker/*.yaml"
+		]
+	},
+	"editor.formatOnSave": true,
+	"editor.wordWrap": "wordWrapColumn",
+	"editor.wordWrapColumn": 120,
+	"[yaml]": {
+		"editor.defaultFormatter": "redhat.vscode-yaml"
+	},
+	"[dockercompose]": {
+		"editor.defaultFormatter": "redhat.vscode-yaml"
+	},
+	"[markdown]": {
+		"editor.defaultFormatter": "vscode.markdown-language-features"
+	}
+}

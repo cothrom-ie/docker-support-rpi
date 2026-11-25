@@ -14,7 +14,6 @@ networks:
   database:
     driver: bridge
 
-
 ###
 ### Include
 ###
@@ -22,6 +21,8 @@ networks:
 include:
   - path: ./docker/data.yml
   - path: ./docker/n8n.yml
+  # - path: ./docker/resume.yml
+  # - path: ./docker/fun.yml
 
 ###
 ### Services

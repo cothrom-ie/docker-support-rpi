@@ -8,26 +8,27 @@ services:
       - database
       - frontend
       - ingress
-    image: baserow/baserow:${BASEROW_VERSION:-2.4.1}
+    image: baserow/baserow
     environment:
       BASEROW_PUBLIC_URL: 'https://bard0-data.${DOMAIN}'
-      BASEROW_FRONTEND_COOKIE_PREFIX:
     ports:
       - ${BASEROW_PORT}:80
       - ${BASEROW_PORT_HTTPS}:443
+    depends_on:
+      baserow_db:
+        condition: service_healthy
     volumes:
       - baserow_data:/baserow/data
       - ../backups/baserow:/backups
 
-  data_db:
+  baserow_db:
     image: postgres:18-trixie
     container_name: data_db
     restart: unless-stopped
     networks:
       - database
     volumes:
-      - data_db:/var/lib/postgresql
-      - ../migrations:/app/migrations
+      - baserow_db:/var/lib/postgresql
       - ../backups/data/db:/backups
     environment:
       POSTGRES_DB: data
@@ -39,6 +40,7 @@ services:
       timeout: 5s
       retries: 10
 
+
 volumes:
   baserow_data:
-  data_db:
+  baserow_db:

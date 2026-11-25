@@ -1,0 +1,45 @@
+volumes:
+  postgres_data:
+  reactive_resume_data:
+
+services:
+
+  reactive-resume:
+    container_name: reactive-resume
+    image: amruthpillai/reactive-resume:latest
+    restart: unless-stopped
+    networks:
+      - database
+      - frontend
+      - ingress
+    ports:
+      - "3000:3000"
+    # environment:
+    #   - APP_URL={RESUME_APP_URL}
+    #   - POSTGRES_PASSWORD={RESUME_POSTGRES_PASSWORD}
+    #   - DATABASE_URL={RESUME_DATABASE_URL}
+    #   - AUTH_SECRET={RESUME_AUTH_SECRET}
+    env_file: ../resume.env
+    volumes:
+      - reactive_resume_data:/app/data
+    depends_on:
+      resume-postgres:
+        condition: service_healthy
+
+  resume-postgres:
+    container_name: resume-postgres
+    image: postgres:18-trixie
+    restart: unless-stopped
+    networks:
+      - database
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${RESUME_POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10

@@ -35,7 +35,7 @@ logs/
 # =============================================================================
 
 # Visual Studio Code
-.vscode/
+# .vscode/
 
 # PyCharm / IntelliJ
 #.idea/
@@ -353,3 +353,5 @@ __marimo__/
 # END PYTHON SECTION
 # -----------------------------------------------------------------------------
 docker/build/openproject/enterprise_token.rb
+
+resume.env
