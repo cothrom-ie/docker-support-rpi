@@ -18,7 +18,7 @@
                   icon: sh:twenty-crm
                 - title: Dockhand
                   url: https://bard0-dock.cothrom.ie
-                  icon: sh:dockhand
+                  icon: sh:dockhand.png
                 - title: Baserow
                   url: https://bard0-data.cothrom.ie
                   icon: sh:baserow
@@ -48,10 +48,10 @@
               links:
                 - title: Youtube Music
                   url: https://music.youtube.com
-                  icon: sh:youtube-music
+                  icon: si:youtube-music
                 - title: Youtube
                   url: https://www.youtube.com
-                  icon: sh:Youtube
+                  icon: sh:youtube
                 - title: Netflix
                   url: https://www.netflix.com
                   icon: sh:netflix
@@ -60,6 +60,9 @@
                   icon: sh:amazon-prime-video
             - title: Services
               links:
+                - title: Revolut
+                  url: https://business.revolut.com/overview
+                  icon: si:Revolut
                 - title: Bard n8n
                   url: https://n8n.cothrom.ie
                   icon: sh:n8n
@@ -67,11 +70,13 @@
               links:
                 - title: Covering Letter Generator
                   url: https://n8n.cothrom.ie/form/6a3c2679-a9a9-4049-bf0e-577163602330
-            - title: Services
+            - title: Utility
               links:
                 - title: Cloudflare
                   url: https://dash.cloudflare.com
                   icon: sh:cloudflare
+                - title: Business Finance
+                  url: https://sul.growthco.uk/
 
     - size: full
       widgets:
